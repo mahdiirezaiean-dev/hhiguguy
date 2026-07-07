@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --paper: #f5f0e6;
+  --paper-2: #ece4d4;
+  --ink: #101a16;
+  --ink-soft: #3a463f;
+  --pine: #0b1512;
+  --pine-2: #12211c;
+  --green: #2b7a63;
+  --green-bright: #3e9e82;
+  --firouzeh: #3e8e9c;
+  --gold: #c9a24b;
+  --gold-bright: #e3c878;
+
+  --bg: var(--paper);
+  --bg-2: var(--paper-2);
+  --fg: var(--ink);
+  --fg-soft: var(--ink-soft);
+  --card: #ffffff;
+  --card-border: rgba(16, 26, 22, 0.1);
+  --accent: var(--green);
+  --accent-2: var(--gold);
+}
+
+.dark {
+  --bg: var(--pine);
+  --bg-2: var(--pine-2);
+  --fg: #eef3ef;
+  --fg-soft: #a9b8b0;
+  --card: #16241f;
+  --card-border: rgba(227, 200, 120, 0.12);
+  --accent: var(--green-bright);
+  --accent-2: var(--gold-bright);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-pine: var(--pine);
+  --color-green: var(--green);
+  --color-green-bright: var(--green-bright);
+  --color-firouzeh: var(--firouzeh);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-fg: var(--fg);
+  --color-fg-soft: var(--fg-soft);
+  --color-card: var(--card);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --font-sans: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+}
+
+* {
+  border-color: var(--card-border);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-vazir), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+[dir="ltr"] {
+  font-feature-settings: normal;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Girih signature pattern */
+.girih-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%232b7a63' stroke-width='1' stroke-opacity='0.28'%3E%3Cpath d='M60 5 L75 30 L105 30 L90 55 L105 80 L75 80 L60 105 L45 80 L15 80 L30 55 L15 30 L45 30 Z'/%3E%3Ccircle cx='60' cy='55' r='18'/%3E%3Cpath d='M0 60 L20 60 M100 60 L120 60 M60 0 L60 20 M60 100 L60 120'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 120px 120px;
+}
+
+.dark .girih-bg {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23e3c878' stroke-width='1' stroke-opacity='0.16'%3E%3Cpath d='M60 5 L75 30 L105 30 L90 55 L105 80 L75 80 L60 105 L45 80 L15 80 L30 55 L15 30 L45 30 Z'/%3E%3Ccircle cx='60' cy='55' r='18'/%3E%3Cpath d='M0 60 L20 60 M100 60 L120 60 M60 0 L60 20 M60 100 L60 120'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+.text-gradient-gold {
+  background: linear-gradient(120deg, var(--gold) 0%, var(--gold-bright) 45%, var(--green-bright) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.glass {
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+}
+
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-14px) rotate(3deg); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-floaty { animation: floaty 9s ease-in-out infinite; }
+
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--green); border-radius: 20px; }
+
+::selection { background: var(--gold); color: #101a16; }
+
+.hero-aurora {
+  background:
+    radial-gradient(50% 55% at 18% 22%, rgba(62, 158, 130, 0.45), transparent 70%),
+    radial-gradient(45% 50% at 82% 18%, rgba(62, 142, 156, 0.4), transparent 70%),
+    radial-gradient(60% 60% at 75% 85%, rgba(201, 162, 75, 0.35), transparent 70%),
+    radial-gradient(55% 55% at 25% 88%, rgba(43, 122, 99, 0.35), transparent 70%);
+  filter: blur(10px);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
